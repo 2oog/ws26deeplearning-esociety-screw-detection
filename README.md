@@ -43,4 +43,5 @@ source .venv-yolo/bin/activate
 ## License
 
 - **Code:** [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)
-- **Dataset:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike)
+- **Images:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike)
+- **Datasets:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike)
