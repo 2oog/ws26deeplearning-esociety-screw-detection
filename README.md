@@ -1,6 +1,6 @@
 # Motorcycle Bolt Tightness Detection
 
-YOLO11n object detection pipeline to classify motorcycle bolts into `loose`, `slack`, and `tight`.
+YOLO11n object detection pipeline to classify motorcycle and bicycle bolts into `loose`, `slack`, and `tight`.
 
 ## Setup
 
@@ -39,3 +39,8 @@ source .venv-yolo/bin/activate
    ```powershell
    python scripts/render_predictions.py
    ```
+
+## License
+
+- **Code:** [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Dataset:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (Attribution-NonCommercial-ShareAlike)
