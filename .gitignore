@@ -1,0 +1,21 @@
+# Virtual environments
+.venv*/
+venv/
+
+# Datasets & images
+# images/       # commented for other teammate can see
+# datasets/     # commented for other teammate can see
+ls_import.json
+
+# YOLO outputs & weights
+runs/
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db

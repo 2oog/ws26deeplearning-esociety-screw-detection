@@ -1,0 +1,21 @@
+{
+  "categories": [
+    {
+      "id": 0,
+      "name": "loose"
+    },
+    {
+      "id": 1,
+      "name": "slack"
+    },
+    {
+      "id": 2,
+      "name": "tight"
+    }
+  ],
+  "info": {
+    "year": 2026,
+    "version": "1.0",
+    "contributor": "Label Studio"
+  }
+}

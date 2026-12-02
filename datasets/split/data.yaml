@@ -1,0 +1,8 @@
+path: D:/T/screw/dataset_split
+train: images/train
+val: images/val
+
+names:
+  0: loose
+  1: slack
+  2: tight

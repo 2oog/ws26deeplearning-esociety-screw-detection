@@ -1,0 +1,8 @@
+path: d:/T/screw/dataset_seed
+train: images
+val: images
+
+names:
+  0: loose
+  1: slack
+  2: tight
