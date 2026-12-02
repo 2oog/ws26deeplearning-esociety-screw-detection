@@ -1,6 +1,6 @@
 # Project Guidelines
 
-## Daily Logs (`log/YYYY-MM-DD.md`)
+## Daily Logs (`log/YYYY-MM-DD <git user.name>.md`)
 
 When working on tasks in this repo, proactively append to `log/YYYY-MM-DD <git user.name>.md` as milestones, fixes, or runs happen (don't wait to be asked):
 
