@@ -49,7 +49,7 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, default=find_default_weights(), help="Path to best.pt")
     parser.add_argument("--source", type=Path, default=Path("images/compressed"), help="Input images directory")
     parser.add_argument("--output", type=Path, default=Path("images/rendered"), help="Output root directory")
-    parser.add_argument("--conf", type=float, default=0.25, help="Confidence threshold (default: 0.25)")
+    parser.add_argument("--conf", type=float, default=0.50, help="Confidence threshold (default: 0.50)")
     parser.add_argument("--imgsz", type=int, default=640, help="Inference image size (default: 640)")
     args = parser.parse_args()
 
@@ -66,6 +66,7 @@ def main() -> None:
     results = model.predict(
         source=[str(p) for p in image_paths],
         conf=args.conf,
+        agnostic_nms=True,
         imgsz=args.imgsz,
         stream=True,
         verbose=False,

@@ -24,11 +24,18 @@ def prepare_split(src_dir: Path, images_root: Path, dst_dir: Path, val_ratio: fl
     }
 
     pairs: list[tuple[Path, Path]] = []
+    skipped_empty = 0
     for lbl_path in label_paths:
+        if lbl_path.stat().st_size == 0:
+            skipped_empty += 1
+            continue
         clean_stem = unquote(lbl_path.stem)
         img_path = image_by_stem.get(clean_stem)
         if img_path is not None:
             pairs.append((img_path, lbl_path))
+
+    if skipped_empty:
+        print(f"Skipped {skipped_empty} empty label files")
 
     if not pairs:
         raise SystemExit(f"No matching images found in {images_root} for labels in {labels_dir}")
@@ -67,7 +74,7 @@ def prepare_split(src_dir: Path, images_root: Path, dst_dir: Path, val_ratio: fl
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Split dataset_all and train final YOLO model.")
-    parser.add_argument("--src", type=Path, default=Path("datasets/all"), help="Exported dataset directory")
+    parser.add_argument("--src", type=Path, default=Path("datasets/all-v2"), help="Exported dataset directory")
     parser.add_argument("--images-root", type=Path, default=Path("images/compressed"), help="Root directory of images")
     parser.add_argument("--dst", type=Path, default=Path("datasets/split"), help="Split dataset directory")
     parser.add_argument("--val-ratio", type=float, default=0.2, help="Validation split ratio (default: 0.2)")
