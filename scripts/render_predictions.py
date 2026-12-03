@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from ultralytics import YOLO
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
@@ -22,6 +22,26 @@ def find_default_weights() -> Path:
         if c.exists():
             return c
     return candidates[0]
+
+
+def compute_iou(a: list[float], b: list[float]) -> float:
+    x1, y1 = max(a[0], b[0]), max(a[1], b[1])
+    x2, y2 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+    if inter <= 0:
+        return 0.0
+    area_a = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1])
+    area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
+
+
+def has_overlaps(boxes_xyxy: list[list[float]], iou_thresh: float = 0.25) -> bool:
+    for i in range(len(boxes_xyxy)):
+        for j in range(i + 1, len(boxes_xyxy)):
+            if compute_iou(boxes_xyxy[i], boxes_xyxy[j]) >= iou_thresh:
+                return True
+    return False
 
 
 def main() -> None:
@@ -60,16 +80,31 @@ def main() -> None:
             im = im.convert("RGB")
             draw = ImageDraw.Draw(im)
 
+            label_font = ImageFont.load_default(size=24)
+            boxes_xyxy: list[list[float]] = []
             if res.boxes is not None:
                 for box in res.boxes:
                     cls_id = int(box.cls[0].item())
                     conf = float(box.conf[0].item())
-                    x1, y1, x2, y2 = box.xyxy[0].tolist()
+                    xyxy = box.xyxy[0].tolist()
+                    boxes_xyxy.append(xyxy)
+                    x1, y1, x2, y2 = xyxy
                     name, color = COLORS.get(cls_id, (str(cls_id), "#ffffff"))
 
                     # 3px CSS-style outline (drawn outside the bounding box)
                     draw.rectangle([x1 - 3, y1 - 3, x2 + 3, y2 + 3], outline=color, width=3)
-                    draw.text((x1 - 3, max(0, y1 - 16)), f"{name} {conf:.2f}", fill=color)
+                    label = f"{name} {conf:.2f}"
+                    text_x = x1 - 2
+                    text_y = max(0, y1 - 31)
+                    bbox = draw.textbbox((text_x, text_y), label, font=label_font)
+                    draw.rectangle([bbox[0] - 4, bbox[1] - 2, bbox[2] + 4, bbox[3] + 2], fill=color)
+                    draw.text((text_x, text_y), label, fill="#ffffff", font=label_font)
+
+            if has_overlaps(boxes_xyxy):
+                banner_h = max(24, int(im.height * 0.05))
+                draw.rectangle([0, 0, im.width, banner_h], fill="#ff0000")
+                font = ImageFont.load_default(size=int(banner_h * 0.65))
+                draw.text((im.width / 2, banner_h / 2), "OVERLAPS", fill="#ffffff", anchor="mm", font=font)
 
             im.save(out_path, format="JPEG", quality=95)
 
